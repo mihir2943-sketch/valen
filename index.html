@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: bgMove 10s infinite alternate;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 520px; /* increased width */
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    .kitties {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    #no {
+      background: #555;
+      color: white;
+      position: absolute;
+      left: 10%;
+      top: 20%;
+      z-index: 2;
+    }
+
+    .float {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="kitties">🎀😺🎀😺🎀</div>
+
+    <h1>Manshi 💖<br>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 🙃</button>
+    </div>
+  </div>
+
+  <!-- Sound effects -->
+  <audio id="popSound" src="pop.mp3" preload="auto"></audio>
+  <audio id="yaySound" src="yay.mp3" preload="auto"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const popSound = document.getElementById("popSound");
+    const yaySound = document.getElementById("yaySound");
+    const buttonsBox = document.querySelector(".buttons");
+
+    function moveNo() {
+      popSound.currentTime = 0;
+      popSound.play().catch(() => {});
+
+      const boxRect = buttonsBox.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      let x, y, safe;
+
+      do {
+        x = Math.random() * (boxRect.width - noBtn.offsetWidth);
+        y = Math.random() * (boxRect.height - noBtn.offsetHeight);
+
+        const noFutureX = boxRect.left + x;
+        const noFutureY = boxRect.top + y;
+
+        safe =
+          Math.abs(noFutureX - yesRect.left) > 120 ||
+          Math.abs(noFutureY - yesRect.top) > 80;
+
+      } while (!safe);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      yaySound.play().catch(() => {});
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff4d6d,#ffb3c6);
+          color:white;
+          font-size:28px;
+          text-align:center;
+          padding:20px;
+        ">
+          💖😺💖<br><br>
+          here is my number 9955723659 , call me maybe ☎️
+        </div>
+      `;
+    });
+
+    // floating hearts + kitties
+    setInterval(() => {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.innerHTML = Math.random() > 0.5 ? "❤️" : "😺";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.bottom = "-30px";
+      el.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }, 300);
+  </script>
+
+</body>
+</html>
